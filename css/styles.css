@@ -1,0 +1,958 @@
+/* ==========================================================================
+   Coffee&Cookies · Stresemannstr. 107, Berlin
+   Color tokens sampled directly from the café's real interior & logo
+   ========================================================================== */
+
+:root {
+  --bg-espresso: #141518;
+  --surface-navy: #192438;
+  --surface-card: rgba(20, 22, 27, 0.86);
+  --accent-brass: #d4af6a;
+  --accent-brass-dim: rgba(212, 175, 106, 0.34);
+  --accent-sage: #385440;
+  --ink-cream: #f3ede2;
+  --ink-taupe: #b9afa0;
+  --ink-muted: #8f8678;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 58px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-espresso);
+  color: var(--ink-cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-espresso);
+  color: var(--ink-cream);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Skip link & visible keyboard focus */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--accent-brass);
+  color: #141518;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top 0.2s var(--ease-editorial);
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: var(--header-h);
+  padding: 0 16px;
+  background: linear-gradient(to bottom, rgba(20, 21, 24, 0.84), rgba(20, 21, 24, 0));
+  pointer-events: none;
+}
+
+.header-inner {
+  max-width: 1360px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-lockup,
+.header-controls {
+  pointer-events: auto;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink-cream);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid var(--accent-brass-dim);
+  border-radius: 999px;
+  background: rgba(56, 84, 64, 0.38);
+  color: var(--ink-cream);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 237, 226, 0.18);
+  background: rgba(20, 21, 24, 0.72);
+}
+
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-taupe);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-editorial), color 0.25s var(--ease-editorial);
+}
+
+.lang-btn.is-active {
+  background: var(--accent-brass);
+  color: #141518;
+}
+
+/* ==========================================================================
+   Scene Navigation Rail (Keyboard + Touch accessible)
+   ========================================================================== */
+
+.scene-nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 85;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 21, 24, 0.78);
+  border: 1px solid rgba(212, 175, 106, 0.22);
+}
+
+.scene-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scene-dot {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--ink-taupe);
+  font-family: var(--font-body);
+}
+
+.dot-ring {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 175, 106, 0.55);
+  background: transparent;
+  transition: transform 0.3s var(--ease-editorial), background-color 0.3s var(--ease-editorial), border-color 0.3s var(--ease-editorial);
+}
+
+.scene-dot.is-active .dot-ring {
+  background: var(--accent-brass);
+  border-color: var(--accent-brass);
+  transform: scale(1.25);
+}
+
+.dot-label {
+  display: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   Continuous Scroll Stage
+   ========================================================================== */
+
+.story-track {
+  position: relative;
+  width: 100%;
+}
+
+.story-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 580px;
+  overflow: hidden;
+  background-color: var(--bg-espresso);
+}
+
+/* Unified color-grade & warm espresso vignette */
+.grade-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 44%, transparent 48%, rgba(14, 15, 18, 0.36) 100%);
+}
+
+/* Continuous thin gold contour overlay spanning the stage */
+.gold-ring-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.gold-ring-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 4px rgba(10, 11, 14, 0.85));
+}
+
+/* Shared scene base */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scene-arrive {
+  opacity: 1;
+  visibility: visible;
+  z-index: 10;
+}
+
+.scene-cup { z-index: 11; }
+.scene-sweet { z-index: 12; }
+.scene-interior { z-index: 13; }
+.scene-visit { z-index: 14; }
+
+.scene-media {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-media img {
+  filter: contrast(1.04) saturate(0.92) brightness(0.94);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.layer-scrim {
+  z-index: 25;
+  background: linear-gradient(
+    to top,
+    rgba(14, 15, 18, 0.92) 0%,
+    rgba(14, 15, 18, 0.68) 26%,
+    rgba(14, 15, 18, 0.08) 54%,
+    rgba(14, 15, 18, 0.34) 100%
+  );
+  pointer-events: none;
+}
+
+.layer-scrim-strong {
+  background: linear-gradient(
+    to top,
+    rgba(14, 16, 20, 0.95) 0%,
+    rgba(14, 16, 20, 0.82) 55%,
+    rgba(14, 16, 20, 0.64) 100%
+  );
+}
+
+/* Typography & copy block (mobile-first bottom-anchored, safe above nav) */
+.scene-copy {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 72px;
+  z-index: 40;
+  max-width: 520px;
+}
+
+.scene-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 8.2vw, 3.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--ink-cream);
+}
+
+.scene-lead {
+  margin: 0;
+  font-size: clamp(0.9375rem, 2.8vw, 1.0625rem);
+  line-height: 1.55;
+  color: var(--ink-cream);
+  max-width: 44ch;
+}
+
+.scene-meta {
+  margin: 12px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent-brass);
+}
+
+.scroll-cue {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-taupe);
+}
+
+.scroll-line {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: var(--accent-brass);
+}
+
+/* ==========================================================================
+   Scene 1 · Arrive
+   ========================================================================== */
+
+.scene-arrive .layer-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 45%;
+  transform-origin: 76% 44%;
+  will-change: transform;
+}
+
+.layer-door-glow {
+  background: radial-gradient(circle at 76% 42%, rgba(235, 185, 108, 0.34), transparent 46%);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Scene 2 · First Cup + Light Steam
+   ========================================================================== */
+
+.scene-cup {
+  background: radial-gradient(circle at 50% 44%, #251c16 0%, #141518 74%);
+}
+
+.layer-cup-stage {
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 130px;
+}
+
+.cup-photo-frame {
+  position: relative;
+  width: min(74vw, 400px);
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 106, 0.22);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+  will-change: transform;
+}
+
+.cup-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% 54%;
+}
+
+.cup-macro-inset {
+  position: absolute;
+  right: 16px;
+  top: 72px;
+  z-index: 28;
+  width: min(29vw, 136px);
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 106, 0.42);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  will-change: transform, opacity;
+}
+
+.cup-macro-inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.steam-layer {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 48%;
+  height: 46%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.steam-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.steam-wisp {
+  fill: none;
+  stroke: rgba(248, 242, 232, 0.46);
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: blur(3px);
+  animation: riseSteam 5.2s ease-in-out infinite;
+}
+
+.wisp-2 {
+  animation-delay: -1.8s;
+  stroke-width: 4.2;
+}
+
+.wisp-3 {
+  animation-delay: -3.4s;
+  stroke-width: 3;
+}
+
+@keyframes riseSteam {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scaleX(0.92);
+  }
+  30% {
+    opacity: 0.42;
+  }
+  75% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scaleX(1.08);
+  }
+}
+
+/* ==========================================================================
+   Scene 3 · Something Sweet Beside the Cup
+   ========================================================================== */
+
+.scene-sweet {
+  background: radial-gradient(circle at 52% 45%, #231b15 0%, #141518 76%);
+}
+
+.sweet-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 68px 18px 175px;
+}
+
+.sweet-cup-anchor,
+.sweet-pairing-card {
+  position: relative;
+  will-change: transform, opacity;
+}
+
+.sweet-cup-anchor {
+  width: 44vw;
+  max-width: 340px;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.52);
+}
+
+.sweet-cup-anchor img,
+.sweet-photo-shell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sweet-pairing-card {
+  width: 44vw;
+  max-width: 340px;
+}
+
+.sweet-photo-shell {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  box-shadow: 0 26px 58px rgba(0, 0, 0, 0.58);
+}
+
+.asset-note {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--ink-cream);
+  background: rgba(20, 22, 27, 0.9);
+  border-left: 2px solid var(--accent-brass);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Scene 4 · Stay a While (Layered Interior Parallax)
+   ========================================================================== */
+
+.scene-interior {
+  background-color: var(--surface-navy);
+}
+
+.interior-back,
+.interior-mid {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.interior-back {
+  inset: -4%;
+}
+
+.interior-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 45%;
+}
+
+.interior-mid {
+  right: 16px;
+  top: 68px;
+  z-index: 26;
+  width: min(56vw, 300px);
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 106, 0.36);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62);
+}
+
+.interior-mid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.amber-halo {
+  position: absolute;
+  left: 34%;
+  top: 24%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 106, 0.24), transparent 70%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Scene 5 · Visit
+   ========================================================================== */
+
+.visit-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.visit-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.visit-layout {
+  position: relative;
+  z-index: 40;
+  height: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 20px 68px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.brand-seal-wrap {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--accent-brass);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+  flex-shrink: 0;
+}
+
+.brand-seal {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visit-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px 20px 18px;
+  border-radius: 16px;
+  background: var(--surface-card);
+  border: 1px solid rgba(212, 175, 106, 0.26);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.visit-card .scene-title {
+  font-size: clamp(1.75rem, 6.4vw, 2.75rem);
+  margin-bottom: 10px;
+}
+
+.visit-address {
+  font-style: normal;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-cream);
+  margin-bottom: 14px;
+}
+
+.visit-facts {
+  margin: 0 0 16px;
+  border-top: 1px solid rgba(243, 237, 226, 0.12);
+}
+
+.fact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(243, 237, 226, 0.1);
+  font-size: 0.875rem;
+}
+
+.fact-row dt {
+  color: var(--ink-taupe);
+}
+
+.fact-row dd {
+  margin: 0;
+  text-align: right;
+  color: var(--ink-cream);
+  font-weight: 500;
+}
+
+.fact-link {
+  color: var(--accent-brass);
+  text-decoration: none;
+}
+
+.fact-link:hover {
+  text-decoration: underline;
+}
+
+.tbc-text {
+  color: var(--ink-taupe);
+  font-style: italic;
+}
+
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-editorial), background-color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent-brass);
+  color: #141518;
+}
+
+.btn-primary:hover {
+  background: #e2c284;
+}
+
+.btn-secondary {
+  background: var(--surface-navy);
+  color: var(--ink-cream);
+  border: 1px solid rgba(212, 175, 106, 0.45);
+}
+
+.btn-secondary:hover {
+  background: #22324e;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-taupe);
+  border: 1px solid rgba(243, 237, 226, 0.2);
+}
+
+.btn-ghost:hover {
+  color: var(--ink-cream);
+  border-color: rgba(243, 237, 226, 0.42);
+}
+
+.demo-footnote {
+  margin: 14px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Desktop Enhancements (>= 768px / tested at 1440px)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .site-header {
+    padding: 0 40px;
+    height: 70px;
+  }
+
+  .brand-name {
+    font-size: 1.45rem;
+  }
+
+  /* Vertical chapter rail on the right edge */
+  .scene-nav {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: 28px;
+    transform: translateY(-50%);
+    padding: 12px 10px;
+    border-radius: 20px;
+  }
+
+  .scene-nav-list {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .scene-dot {
+    flex-direction: row-reverse;
+    padding: 5px 6px;
+  }
+
+  .dot-label {
+    display: inline-block;
+    opacity: 0.68;
+    transition: opacity 0.25s var(--ease-editorial), color 0.25s var(--ease-editorial);
+  }
+
+  .scene-dot.is-active .dot-label,
+  .scene-dot:hover .dot-label {
+    opacity: 1;
+    color: var(--ink-cream);
+  }
+
+  .scene-copy {
+    left: 64px;
+    right: auto;
+    bottom: 64px;
+    max-width: 540px;
+  }
+
+  .layer-cup-stage {
+    padding-bottom: 0;
+    padding-left: 22vw;
+  }
+
+  .cup-photo-frame {
+    width: min(34vw, 440px);
+  }
+
+  .cup-macro-inset {
+    right: 11vw;
+    top: auto;
+    bottom: 14vh;
+    width: min(19vw, 240px);
+  }
+
+  .sweet-stage {
+    padding: 80px 80px 100px 28vw;
+    gap: 28px;
+  }
+
+  .sweet-cup-anchor,
+  .sweet-pairing-card {
+    width: min(24vw, 340px);
+  }
+
+  .interior-mid {
+    right: 175px;
+    top: 48%;
+    transform: translateY(-50%);
+    width: min(27vw, 380px);
+  }
+
+  .visit-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 44px;
+    padding: 90px 120px 80px 64px;
+  }
+
+  .brand-seal-wrap {
+    width: 140px;
+    height: 140px;
+  }
+
+  .visit-card {
+    padding: 30px 32px 26px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Fallback (Calm static vertical chapters, full readability)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .story-stage {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .gold-ring-wrap,
+  .steam-layer,
+  .scroll-cue,
+  .scene-nav {
+    display: none;
+  }
+
+  .scene {
+    position: relative;
+    inset: auto;
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border-bottom: 1px solid rgba(212, 175, 106, 0.16);
+  }
+
+  .scene-copy {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 36px 20px 38px;
+  }
+
+  .layer-cup-stage,
+  .sweet-stage {
+    position: relative;
+    padding: 84px 20px 20px;
+  }
+
+  .visit-layout {
+    padding: 80px 20px 60px;
+  }
+
+  .steam-wisp {
+    animation: none;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "gsap-scrolltrigger": {
+      "commit": "f7894f75dc31e4600f70f4becfbf7a6ce4147381",
+      "computedHash": "c48f335d9e991cf21a2795a9bf2e79e2d2b86420067a550a2ca6fe857f618d10",
+      "skillPath": "skills/gsap-scrolltrigger/SKILL.md",
+      "source": "nexu-io/open-design",
+      "sourceType": "github"
+    },
+    "humanize-website": {
+      "commit": "b72723c6af359e6bc28de2baa8672357cb8484c9",
+      "computedHash": "d3b01b1940f89bd3ca083539aa203ead85733e1290ad3e06e9bcd9a45e58b5d1",
+      "skillPath": "SKILL.md",
+      "source": "suoknuua/humanize-website",
+      "sourceType": "github"
+    },
+    "scrollytelling-web": {
+      "commit": "d312f7dd72a721fa90a678755f3b5d809fe6b784",
+      "computedHash": "3005c40926b749b0b12711bd1eb35b8c58b45836bc28ec10644481dba8593d18",
+      "skillPath": "skills/scrollytelling-web/scrollytelling-web/SKILL.md",
+      "source": "anbeime/skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
